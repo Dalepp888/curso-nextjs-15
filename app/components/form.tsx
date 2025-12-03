@@ -1,9 +1,11 @@
 "use client"
-import { SyntheticEvent, useState, useEffect } from "react"
+import { SyntheticEvent, useContext } from "react"
+import { StateContext } from "../context/context"
+import Loading from "../loading"
 
 export default function Form() {
 
-    const [comments, setComments] = useState()
+    const { form } = useContext(StateContext)
 
     const submit = (e: SyntheticEvent) => {
         e.preventDefault()
@@ -33,6 +35,18 @@ export default function Form() {
 
                 <input type="submit" />
             </form>
+            <div>
+                {form ? (
+                    form.map((comm) => (
+                        <div key={comm.id}>
+                            <h1>{comm.name}</h1>
+                            <p>{comm.comment}</p>
+                        </div>
+                    ))
+                ) : (
+                    <Loading/>
+                )}
+            </div>
         </div>
     )
 }
